@@ -1,0 +1,191 @@
+/* Sunshine Spice – Entwurf von ORDÉ. Farben aus dem Logo: Krokus-Lavendel, Safranrot, Tinte. */
+@font-face{font-family:"Young Serif";src:url(fonts/young-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-latin-wght-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+:root{
+  --tinte:#231f20; --text:#3a3234; --grau:#675d60; --weiss:#ffffff;
+  --krokus:#a186be; --krokus-hell:#f1ecf7; --krokus-tief:#5d4783;
+  --safran:#a8242b; --safran-tief:#861a20; --linie:#e2dbe8;
+  --gelb:#fff3a3;
+  --r:6px; --r-bild:14px;
+  --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem; --s6:6.5rem;
+  --kurz:120ms; --mittel:240ms; --kurve:cubic-bezier(.2,.7,.2,1);
+  --schrift-k:"Young Serif",Georgia,serif; --schrift:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:6rem}
+body{margin:0;background:var(--weiss);color:var(--text);font-family:var(--schrift);font-size:1.0625rem;line-height:1.6;padding-bottom:4rem}
+@media (min-width:900px){body{padding-bottom:0}}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--krokus-tief);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--safran)}
+:focus-visible{outline:3px solid var(--safran);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--schrift-k);font-weight:400;color:var(--tinte);line-height:1.12;margin:0 0 var(--s2);letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6.4vw,4.6rem)}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+h3{font-size:1.35rem}
+p{margin:0 0 var(--s2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr-fokus:focus{position:fixed;left:1rem;top:1rem;width:auto;height:auto;clip:auto;background:var(--tinte);color:#fff;padding:.6rem 1rem;z-index:50}
+.huelle{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+.klein{font-size:.9rem;color:var(--grau);margin-bottom:var(--s1)}
+mark.todo{background:var(--gelb);color:var(--tinte);padding:.05em .3em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:help}
+
+/* Entwurfs-Hinweis */
+.entwurf{margin:0;background:var(--tinte);color:#fff;font-size:.85rem;padding:.55rem 1.25rem;text-align:center}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--linie)}
+.kopf-innen{display:flex;align-items:center;gap:var(--s3);min-height:4.75rem}
+.marke img{width:auto;height:3.4rem}
+.navi{margin-left:auto}
+.navi ul{list-style:none;margin:0;padding:0;display:flex;gap:var(--s3)}
+.navi a{color:var(--tinte);text-decoration:none;font-weight:500;padding:.6rem 0;display:inline-block;border-bottom:2px solid transparent;transition:border-color var(--kurz) var(--kurve)}
+.navi a:hover,.navi a[aria-current="page"]{border-bottom-color:var(--safran);color:var(--tinte)}
+.menue-knopf{display:none}
+@media (max-width:899px){
+  .kopf .anruf-kopf{display:none}
+  .menue-knopf{display:inline-flex;margin-left:auto;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--tinte);background:none;border-radius:var(--r);font:600 .95rem var(--schrift);color:var(--tinte)}
+  .navi{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--linie);display:none}
+  .navi.offen{display:block}
+  .navi ul{flex-direction:column;gap:0;padding:var(--s1) 1.25rem var(--s3)}
+  .navi a{display:block;padding:.8rem 0;font-size:1.15rem;border-bottom:1px solid var(--linie)}
+  .navi a[aria-current="page"]{border-bottom-color:var(--safran)}
+}
+
+/* Knöpfe */
+.knoepfe{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.35rem;border-radius:var(--r);font-weight:600;text-decoration:none;transition:background-color var(--kurz) var(--kurve),transform var(--kurz) var(--kurve)}
+.knopf:active{transform:translateY(1px)}
+.knopf--safran{background:var(--safran);color:#fff}
+.knopf--safran:hover{background:var(--safran-tief);color:#fff}
+.knopf--rand{border:1.5px solid var(--tinte);color:var(--tinte)}
+.knopf--rand:hover{background:var(--tinte);color:#fff}
+.anruf-kopf{min-height:44px;padding:.5rem 1rem;font-size:.95rem}
+.pfeil{font-weight:600;color:var(--tinte);text-decoration:none;border-bottom:2px solid var(--krokus)}
+.pfeil::after{content:" →"}
+.pfeil:hover{border-bottom-color:var(--safran)}
+
+/* Safranfäden */
+.faeden{width:1.6rem;height:2.6rem;display:block;margin-bottom:var(--s2)}
+.faeden path{fill:none;stroke:var(--safran);stroke-width:2.4;stroke-linecap:round}
+
+/* Startseite: Plakat */
+.plakat{background:var(--krokus-hell);padding-top:var(--s5)}
+.plakat-raster{display:grid;gap:var(--s4);padding-bottom:var(--s4)}
+@media (min-width:900px){.plakat-raster{grid-template-columns:1.35fr 1fr;align-items:end}}
+.plakat h1{max-width:13ch}
+.lead{font-size:clamp(1.1rem,1.6vw,1.25rem);max-width:38rem;color:var(--text)}
+.plakat-orte{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:var(--s3);border-top:2px solid var(--tinte);padding-top:var(--s2)}
+.plakat-orte .klein{grid-column:1/-1}
+.ort-kurz h3{margin-bottom:.25rem}
+.ort-kurz p{margin-bottom:.4rem;font-size:.98rem}
+.status{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;font-size:.95rem;color:var(--tinte)}
+.status::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--grau)}
+.status[data-offen="ja"]::before{background:#2f7d4f}
+.plakat-bild{margin:0}
+.plakat-bild img{width:100%;max-height:78vh;object-fit:cover;object-position:50% 35%}
+.plakat-bild figcaption{width:min(1160px,100% - 2.5rem);margin:.6rem auto 0;font-size:.9rem;color:var(--grau);padding-bottom:var(--s2)}
+
+/* Abschnitte */
+.abschnitt{padding:var(--s6) 0}
+.abschnitt--eng{padding:var(--s4) 0}
+@media (max-width:899px){.abschnitt{padding:var(--s5) 0}.abschnitt--eng{padding:var(--s4) 0}}
+.abschnitt--lavendel{background:var(--krokus-hell)}
+.zwei{display:grid;gap:var(--s4);align-items:center}
+@media (min-width:900px){.zwei{grid-template-columns:1fr 1fr;gap:var(--s5)}.zwei--umgekehrt>figure{order:2}}
+.hochbild{margin:0}
+.hochbild img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-bild)}
+.breitbild{margin:0}
+.breitbild img{width:100%;border-radius:var(--r-bild)}
+figcaption{font-size:.9rem;color:var(--grau);margin-top:.5rem}
+.text-spalte{max-width:44rem}
+.mitte-h2{margin-bottom:var(--s4)}
+.hinweis{font-size:.95rem;color:var(--grau);margin-top:var(--s2)}
+
+/* Bildband */
+.band{padding:0 0 var(--s4)}
+.band-reihe{display:grid;grid-auto-flow:column;grid-auto-columns:min(70vw,320px);gap:var(--s2);overflow-x:auto;padding:var(--s4) 1.25rem var(--s2);scroll-snap-type:x mandatory;scrollbar-width:thin}
+@media (min-width:1100px){.band-reihe{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible;width:min(1160px,100% - 2.5rem);margin-inline:auto;padding-inline:0}}
+.band-reihe figure{margin:0;scroll-snap-align:start}
+.band-reihe img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-bild)}
+.band-hinweis{margin-top:var(--s2)}
+
+/* Liste mit Preisen */
+.karte{list-style:none;margin:0 0 var(--s3);padding:0}
+.karte li{padding:var(--s2) 0;border-bottom:1px solid var(--linie)}
+.abschnitt--lavendel .karte li{border-bottom-color:#d8cfe5}
+.posten{display:flex;align-items:baseline;gap:.5rem}
+.posten-name{font-family:var(--schrift-k);font-size:1.2rem;color:var(--tinte)}
+.punkte{flex:1;border-bottom:2px dotted #b9adc8;transform:translateY(-.3em);min-width:1rem}
+.preis{font-weight:600;color:var(--tinte);font-variant-numeric:tabular-nums}
+.karte p{margin:.25rem 0 0;font-size:.95rem;color:var(--grau)}
+
+/* Auszeichnung */
+.auszeichnung{max-width:52rem}
+.gross{font-family:var(--schrift-k);font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.25;color:var(--tinte)}
+.auszeichnungen{display:grid;gap:var(--s3)}
+@media (min-width:800px){.auszeichnungen{grid-template-columns:1fr 1fr}}
+.auszeichnungen>div{border-top:2px solid var(--tinte);padding-top:var(--s2)}
+.auszeichnungen h2{font-size:1.5rem}
+
+/* Seitenkopf der Unterseiten */
+.seitenkopf{background:var(--krokus-hell);padding:var(--s5) 0 var(--s4)}
+.seitenkopf h1{max-width:16ch}
+
+/* Schwestern */
+.schwester{display:grid;gap:var(--s3);padding:var(--s4) 0;border-top:1px solid #d8cfe5;align-items:center}
+@media (min-width:900px){.schwester{grid-template-columns:5fr 7fr;gap:var(--s5)}.schwester--umgekehrt>figure{order:2}}
+.schwester figure{margin:0}
+.schwester img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r-bild)}
+.rolle{font-weight:600;color:var(--krokus-tief);margin-bottom:var(--s2)}
+
+/* Standorte */
+.standort{display:grid;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--linie);align-items:start}
+.standort:last-child{border-bottom:0}
+@media (min-width:900px){.standort{grid-template-columns:5fr 6fr;gap:var(--s5)}}
+.adresse{font-size:1.15rem;color:var(--tinte)}
+.zeiten{border-collapse:collapse;width:100%;max-width:26rem;margin:var(--s2) 0}
+.zeiten th,.zeiten td{text-align:left;padding:.45rem 0;border-bottom:1px solid var(--linie);font-weight:400}
+.zeiten td{text-align:right}
+.zeiten tr.heute th,.zeiten tr.heute td{font-weight:700;color:var(--tinte)}
+
+/* Vorbestellen */
+.klein-h2{font-size:1.4rem;margin-top:var(--s4)}
+.sorten{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.sorten li{border:1px solid var(--linie);border-radius:999px;padding:.35rem .85rem;font-size:.95rem}
+.bild-paar{display:grid;gap:var(--s2)}
+.bild-paar figure{margin:0}
+.bild-paar img{width:100%;border-radius:var(--r-bild)}
+
+/* Presse */
+.presse{list-style:none;padding:0;margin:0}
+.presse li{display:grid;gap:.2rem;padding:var(--s2) 0;border-bottom:1px solid var(--linie)}
+@media (min-width:800px){.presse li{grid-template-columns:12rem 1fr;gap:var(--s3)}}
+.quelle{font-size:.9rem;font-weight:600;color:var(--grau)}
+.presse a{color:var(--tinte);text-decoration:none;border-bottom:1px solid var(--krokus)}
+.presse a:hover{border-bottom-color:var(--safran)}
+
+/* Fuß */
+.fuss{background:var(--tinte);color:#ece7ee;padding:var(--s5) 0 var(--s3);margin-top:0}
+.fuss .faeden path{stroke:#e0656b}
+.fuss h2,.fuss h3{color:#fff;font-size:1.25rem}
+.fuss a{color:#fff}
+.fuss a:hover{color:#f3c9cb}
+.fuss-raster{display:grid;gap:var(--s4)}
+@media (min-width:900px){.fuss-raster{grid-template-columns:1.3fr 1fr 1fr 1.2fr}}
+.fuss .klein{color:#c9c0cc}
+.fuss .zeiten th,.fuss .zeiten td{border-bottom-color:#4a4245;color:#ece7ee}
+.fuss .zeiten tr.heute th,.fuss .zeiten tr.heute td{color:#fff}
+.sozial{list-style:none;padding:0;margin:var(--s2) 0 0;display:flex;gap:var(--s3);flex-wrap:wrap}
+.sozial a{display:inline-block;padding:.5rem 0}
+.fuss-unten{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);margin-top:var(--s4);padding-top:var(--s2);border-top:1px solid #4a4245;font-size:.85rem;color:#c9c0cc}
+.fuss-unten p{margin:0}
+
+/* Leiste am Handy */
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);background:var(--tinte);padding-bottom:env(safe-area-inset-bottom)}
+.leiste a{color:#fff;text-decoration:none;text-align:center;font-weight:600;padding:1rem .5rem;min-height:52px}
+.leiste a:first-child{background:var(--safran)}
+@media (min-width:900px){.leiste{display:none}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
